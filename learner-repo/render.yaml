@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: oncall-studio-preview
+    runtime: static
+    buildCommand: python3 scripts/build-preview.py
+    staticPublishPath: ./public

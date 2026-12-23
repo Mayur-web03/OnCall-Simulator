@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "python3 scripts/build-preview.py",
+  "outputDirectory": "public"
+}

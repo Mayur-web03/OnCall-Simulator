@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OnCall Studio · Learning workspace</title>
+<style>
+:root{color-scheme:light;--bg:#f3f5f9;--paper:#fff;--ink:#18243a;--muted:#58677e;--line:#dce3ed;--accent:#345bd7;--nav:#16243b;--soft:#e9efff;--green:#167354;--amber:#99530d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button,a,input,select,textarea{outline-offset:4px}button{cursor:pointer}a{color:var(--accent)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #6c91ff}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--nav);color:#e5ecfa;padding:30px 20px;display:flex;flex-direction:column;gap:32px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:21px;letter-spacing:-.04em}.mark{width:38px;height:38px;border-radius:12px;background:#5379ff;display:grid;place-items:center}.mark svg{width:24px;height:24px}.sub{font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:700;color:#a6b6d1}.steps{display:grid;gap:8px;margin-top:12px}.step{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid transparent;border-radius:12px;background:transparent;color:#c5d2e7;padding:12px}.step[aria-current=step]{background:#293e61;color:#fff;border-color:#405a81}.num{border:1px solid #637693;border-radius:9px;width:30px;height:30px;display:grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0}.step[aria-current=step] .num{background:#5379ff;border-color:#5379ff}.step b,.step small{display:block}.step small{font-size:12px;color:#aebed8}.sidefoot{margin-top:auto;border-top:1px solid #354663;padding-top:18px;color:#aebed8;font-size:13px}
+main{min-width:0;max-width:1320px;width:100%;margin:0 auto;padding:28px clamp(18px,4vw,58px) 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:23px}.eyebrow{font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.pill{border:1px solid var(--line);border-radius:99px;background:white;padding:6px 12px;font-size:12px;font-weight:650;display:inline-flex;align-items:center;gap:8px}.dot{width:9px;height:9px;border-radius:50%;background:#94a3b8}.pill.good .dot{background:#21966e}.pill.warn .dot{background:#d97706}
+.hero{background:linear-gradient(115deg,#172b50,#263f79 70%,#3457a3);color:white;border-radius:22px;padding:clamp(24px,4vw,42px);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px}.hero:after{content:"";position:absolute;right:-50px;top:-130px;width:290px;height:290px;border:1px solid #ffffff27;border-radius:50%;box-shadow:0 0 0 34px #ffffff0a,0 0 0 68px #ffffff0a,0 0 0 102px #ffffff0a;pointer-events:none}.hero .eyebrow{color:#b9caff}.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.12;letter-spacing:-.05em;margin:12px 0}.hero p{color:#d2def5;max-width:620px;margin:0;font-size:16px}.hero-content{position:relative;z-index:1}.progress{display:flex;gap:6px;margin-top:22px}.progress span{height:5px;width:38px;border-radius:10px;background:#ffffff35}.progress span.active{background:#a8bdff}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 2px 8px #14284708;min-width:0}.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(240px,1fr);gap:18px;margin-top:20px}.stack{display:grid;gap:18px;align-content:start}h2{font-size:21px;letter-spacing:-.035em;margin:0 0 8px}h3{font-size:16px;margin:0 0 6px}p{margin:0 0 12px}.muted,small{color:var(--muted)}.panel p:last-child{margin-bottom:0}.journey{display:grid;gap:15px;margin:18px 0}.item{display:flex;gap:13px;align-items:flex-start}.badge{background:var(--soft);color:var(--accent);border-radius:10px;min-width:34px;height:34px;display:grid;place-items:center;font-size:13px;font-weight:750}.item p{font-size:14px;color:var(--muted);margin:0}.primary,.secondary{border-radius:10px;font-weight:650;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.primary{background:var(--accent);color:white;border:1px solid var(--accent)}.primary:hover{background:#274bc0}.secondary{background:white;border:1px solid var(--line);color:var(--ink)}button:disabled{opacity:.6;cursor:wait}.links{display:grid;gap:8px;margin-top:14px}.links a{border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;display:flex;justify-content:space-between;gap:10px;font-weight:600}.links a:hover{background:var(--soft)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.metric{background:#f4f6fb;border-radius:12px;padding:12px}.metric strong{font-size:22px;display:block;letter-spacing:-.04em}.metric small{font-size:12px}.field{display:grid;gap:6px;margin:14px 0}.field label{font-weight:650}input,select,textarea{width:100%;border:1px solid #bac6d7;border-radius:10px;padding:10px 12px;color:var(--ink);background:white}textarea{resize:vertical;min-height:150px}.notice{padding:10px 12px;border-radius:10px;background:#f0f4ff;color:#304b93;margin-top:12px;min-height:40px}.notice.error{background:#fff1df;color:#85470c}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}[hidden]{display:none!important}.footer{margin-top:22px;color:var(--muted);font-size:12px}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{padding:16px 20px;gap:12px}.steps{display:flex;margin:0;gap:6px}.step{padding:9px;flex:1}.sidebar .sub,.sidefoot,.step small{display:none}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){main{padding:18px 14px 32px}.grid{grid-template-columns:1fr}.step{gap:7px}.step b{font-size:12px}.num{width:25px;height:25px}.hero{border-radius:16px}.panel{padding:17px}.top{margin-bottom:14px}.top .eyebrow{font-size:10px}}
+
+.sampledash{margin-top:20px;background:#17243a;color:#e6edfb;border-radius:18px;padding:clamp(16px,2.5vw,26px);border:1px solid #30435e}
+.sampledash h2{color:#fff;margin:4px 0}.sampledash .eyebrow{color:#adbfdf}.sampledash .dashnote{color:#b6c6df;font-size:13px}
+.dashhead,.dashtools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.dashtools{justify-content:flex-start;margin:16px 0}
+.dashbtn,.dashselect{width:auto;border:1px solid #48607f;background:#233652;color:#e6edfb;border-radius:9px;padding:8px 12px;font:600 13px system-ui}
+.dashbtn[aria-pressed=true]{background:#4266d9;border-color:#7895ff;color:white}.samplebadge{border:1px solid #557090;border-radius:99px;padding:5px 10px;color:#c7d7ed;font-size:12px}
+.chartgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.chartcard{background:#202f47;border:1px solid #354962;border-radius:13px;padding:15px;min-width:0}
+.chartcard h3{color:#e6edfb;margin:0;font-size:15px}.chartvalue{font-size:25px;font-weight:750;letter-spacing:-.04em;color:white}.chartcard svg{width:100%;height:auto;display:block}
+.sampletable{overflow:auto}.sampletable table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}.sampletable th,.sampletable td{padding:9px;border-bottom:1px solid #354962;white-space:nowrap}.sampletable th{color:#b6c6df}
+@media(max-width:1100px){.chartgrid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h5l3-8 4 15 3-7h5"/></svg></span>OnCall Studio</div>
+<div>
+<div class="sub">Learning path</div>
+<nav class="steps" aria-label="Learning stages">
+<button class="step" data-page="brief" aria-current="step"><span class="num">01</span><span><b>Briefing</b><small>How practice works</small></span></button>
+<button class="step" data-page="lab"><span class="num">02</span><span><b>Workspace</b><small>Shop console</small></span></button>
+<button class="step" data-page="notes"><span class="num">03</span><span><b>Reflection</b><small>Capture your learning</small></span></button>
+</nav>
+</div>
+<div class="sidefoot">Learning workspace<br>Browser-based practice</div>
+</aside>
+<main>
+<header class="top"><span class="eyebrow">Learning workspace / Shop</span><span id="connection" class="pill"><span class="dot"></span><span id="connectionText">Connecting</span></span></header>
+<section class="hero"><div class="hero-content"><div class="eyebrow" id="stageLabel">Stage 01 / 03</div><h1 id="heroTitle">Shop briefing</h1><p id="heroText">Meet the shop and explore the local workspace.</p><div class="progress" aria-hidden="true"><span class="active"></span><span></span><span></span></div></div></section>
+<div id="brief" class="grid">
+<div class="panel"><div class="eyebrow">Getting started</div><h2>Shop briefing</h2><p class="muted">The local shop lists products and accepts fictional orders. Open the workspace to explore the storefront and order activity.</p><button class="primary" data-go="lab">Open workspace →</button></div>
+<div class="panel"><div class="eyebrow">Learning path</div><h2>Workspace and reflection</h2><p class="muted">Explore the shop with your facilitator. Keep notes in Reflection as you work.</p></div>
+</div>
+<div id="lab" hidden>
+<section class="sampledash" aria-label="Order reporting dashboard">
+<div class="dashhead"><div><div class="eyebrow">Shop reporting</div><h2>Orders &amp; revenue</h2></div><span class="samplebadge" id="reportState">Connecting</span></div>
+<p class="dashnote">Order totals from the shop database. The current interval is still in progress.</p>
+<div class="dashtools">
+<button class="dashbtn" id="chartTab" aria-pressed="true">Charts</button>
+<button class="dashbtn" id="tableTab" aria-pressed="false">Data table</button>
+<label for="range" class="dashnote">Range</label><select id="range" class="dashselect"><option value="15m">Last 15 min</option><option value="1h" selected>Last hour</option><option value="24h">Last 24 hours</option></select>
+</div>
+<p id="reportMessage" class="dashnote" role="status" aria-live="polite"></p>
+<div id="sampleCharts" class="chartgrid">
+<div class="chartcard"><h3>Orders in range</h3><div class="chartvalue" id="sampleOrders">—</div><div id="orderChart"></div></div>
+<div class="chartcard"><h3>Revenue in range</h3><div class="chartvalue" id="sampleRevenue">—</div><div id="revenueChart"></div></div>
+</div>
+<div id="sampleTable" class="sampletable" hidden><table><thead><tr><th>Interval start</th><th>Orders</th><th>Revenue</th></tr></thead><tbody id="sampleRows"></tbody></table></div>
+</section>
+
+<div class="grid">
+<div class="stack">
+
+<div class="panel"><div class="eyebrow">Start here</div><h2>Workspace walkthrough</h2><p class="muted">Your goal is to understand how a shop order moves through the system. Follow these steps at your own pace.</p>
+<div class="journey">
+<div class="item"><span class="badge">1</span><div><h3>Choose a product</h3><p>Use the product menu below to select an item. Leave the discount empty for your first order.</p></div></div>
+<div class="item"><span class="badge">2</span><div><h3>Place an order</h3><p>Press Place order. The message below the button shows the total. Look at Order activity to see the updated count.</p></div></div>
+<div class="item"><span class="badge">3</span><div><h3>Try a discount</h3><p>Enter WELCOME10 and place another order. Compare the totals and write down what changed in Reflection.</p></div></div>
+</div></div>
+<div class="panel"><div class="eyebrow">Storefront</div><h2>Checkout desk</h2><p class="muted">Choose a product and submit a fictional order.</p>
+<form id="checkout"><div class="field"><label for="product">Product</label><select id="product" required><option value="">Loading products…</option></select></div><div class="field"><label for="code">Discount code <small>(optional)</small></label><input id="code" placeholder="Enter a code" autocomplete="off"></div><button class="primary" id="buy" type="submit" disabled>Place order</button></form>
+<div id="result" class="notice" role="status" aria-live="polite">Ready when products load.</div></div>
+<div class="panel"><div class="eyebrow">Next in the learning path</div><h2>What happens next?</h2><p class="muted">After exploring the shop, meet with your facilitator for the exercise. The facilitator introduces the scenario and explains how to share your observations. Use Reflection to keep your notes.</p><button class="secondary" data-go="notes">Open reflection →</button></div>
+<div class="panel" id="references"><h2>Explore references</h2><div class="links"><a href="http://localhost:3000" target="_blank" rel="noopener">Grafana dashboards ↗</a><a href="/actuator/health" target="_blank" rel="noopener">Service health ↗</a><a href="/actuator/prometheus" target="_blank" rel="noopener">Raw metrics ↗</a></div><div class="actions"><button class="secondary" data-go="notes">Open reflection →</button></div></div>
+</div>
+<div class="stack"><div class="panel"><div class="eyebrow" id="overviewLabel">Live overview</div><h2>Order activity</h2><div class="metrics"><div class="metric"><strong id="orders">—</strong><small>Orders</small></div><div class="metric"><strong id="revenue">—</strong><small>Revenue</small></div></div><p class="muted" style="margin-top:12px">Orders counts completed purchases. Revenue is their combined total. Refreshes every 5 seconds.</p></div>
+<div class="panel" id="sessionPanel"><h2>Session activity</h2><span id="activityState" class="pill">Waiting for data</span><div class="metrics"><div class="metric"><strong id="failed">—</strong><small>Failed orders</small></div><div class="metric"><strong id="clock">—</strong><small>Since first failure</small></div></div><p class="muted" style="margin-top:12px">Counts reflect the current application process.</p></div></div>
+</div>
+</div>
+<div id="notes" class="grid" hidden>
+<div class="panel"><div class="eyebrow">Personal notes</div><h2>Reflection journal</h2><p class="muted">Notes stay in this browser. Copy them into your report when ready.</p><div class="field"><label for="observations">What did you observe?</label><textarea id="observations" placeholder="Record observations in your own words…"></textarea></div><div class="field"><label for="learning">What did you learn?</label><textarea id="learning" placeholder="Explain the concepts you explored…"></textarea></div><div class="actions"><button id="save" class="primary">Save notes</button><button id="copy" class="secondary">Copy notes</button></div><p id="noteStatus" class="muted" role="status" style="margin-top:12px"></p></div>
+<div class="panel"><h2>Discussion prompts</h2><p class="muted">Use these prompts with your facilitator.</p><div class="journey"><div class="item"><span class="badge">1</span><p>Which observations can you support with evidence?</p></div><div class="item"><span class="badge">2</span><p>Which ideas would you like to explore further?</p></div><div class="item"><span class="badge">3</span><p>How would you explain the system to another learner?</p></div></div><button class="secondary" data-go="lab">← Back to workspace</button></div>
+</div>
+<div class="footer">OnCall Studio · Local learning workspace</div>
+</main>
+</div>
+<script>
+const el=id=>document.getElementById(id);
+const preview=window.ONCALL_PREVIEW===true;
+let demo= {orders:0,revenue_cents:0};
+const catalog=[{id:1,name:'Notebook',cents:1200},{id:2,name:'Desk lamp',cents:3500},{id:3,name:'Coffee mug',cents:900}];
+async function request(path,options){
+ if(!preview)return fetch(path,options);
+ let body;
+ if(path==='/api/products')body=catalog;
+ else if(path==='/api/activity')body={failedOrders:0,firstFailureMillis:0};
+ else if(path==='/api/summary')body=demo;
+ else if(path==='/api/checkout'){
+   const order=JSON.parse(options.body),item=catalog.find(p=>p.id===order.productId);
+   if(!item)return new Response(JSON.stringify({error:'Unknown product'}),{status:400});
+   const totalCents=(order.code||'').trim().toUpperCase()==='WELCOME10'?Math.round(item.cents*.9):item.cents;
+   demo.orders++;demo.revenue_cents+=totalCents;body={totalCents};
+ }else return new Response('{}',{status:404});
+ return new Response(JSON.stringify(body),{status:200,headers:{'Content-Type':'application/json'}});
+}
+if(preview){
+ el('references').hidden=true;el('sessionPanel').hidden=true;
+ el('overviewLabel').textContent='Browser preview';
+}
+const pages={
+ brief:['Shop briefing','Meet the shop and explore the local workspace.'],
+ lab:['Shop workspace','Explore the storefront, order activity and available dashboards.'],
+ notes:['Reflection journal','Capture your observations and prepare for a discussion with your facilitator.']
+};
+function show(page){
+ if(!pages[page])return;
+ const keys=Object.keys(pages),i=keys.indexOf(page);
+ keys.forEach(k=>el(k).hidden=k!==page);
+ document.querySelectorAll('[data-page]').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ el('stageLabel').textContent='Stage 0'+(i+1)+' / 03';el('heroTitle').textContent=pages[page][0];el('heroText').textContent=pages[page][1];
+ document.querySelectorAll('.progress span').forEach((s,n)=>s.classList.toggle('active',n<=i));
+ history.replaceState(null,'','#'+page);
+}
+document.querySelectorAll('[data-page],[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page||b.dataset.go)));
+show(location.hash.slice(1) in pages?location.hash.slice(1):'brief');
+async function get(path){const r=await request(path);if(!r.ok)throw Error();return r.json()}
+async function products(){
+ try{const list=await get('/api/products');el('product').replaceChildren();
+ for(const p of list){const o=document.createElement('option');o.value=p.id;o.textContent=p.name+' · $'+(p.cents/100).toFixed(2);el('product').append(o)}
+ el('buy').disabled=!list.length;el('result').textContent=list.length?'Products ready.':'No products available.';
+ }catch{el('product').replaceChildren(new Option('Products unavailable',''));el('result').textContent='Products are temporarily unavailable. Refresh to retry.'}
+}
+el('checkout').addEventListener('submit',async e=>{
+ e.preventDefault();el('buy').disabled=true;el('result').className='notice';el('result').textContent='Submitting order…';
+ try{const r=await request('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({productId:Number(el('product').value),code:el('code').value})});
+ const s=await r.json();el('result').textContent=r.ok?'Order placed · $'+(s.totalCents/100).toFixed(2):s.error||'Checkout unavailable';el('result').className=r.ok?'notice':'notice error';refresh();
+ }catch{el('result').textContent='Request failed. Please try again.';el('result').className='notice error'}finally{el('buy').disabled=!el('product').value}
+});
+let firstFailure=0;
+function tick(){if(!firstFailure)return;const sec=Math.max(0,Math.floor((Date.now()-firstFailure)/1000));el('clock').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+async function refresh(){
+ try{const a=await get('/api/activity');el('connection').className='pill '+(a.failedOrders?'warn':'good');el('connectionText').textContent=preview?'Preview mode':a.failedOrders?'Failures observed':'Service connected';
+ el('activityState').textContent=a.failedOrders?'Failures observed':'No failures observed';el('failed').textContent=a.failedOrders;firstFailure=a.firstFailureMillis||0;el('clock').textContent=firstFailure?'':'—';tick();
+ }catch{el('connection').className='pill warn';el('connectionText').textContent='Service unavailable';el('activityState').textContent='Unavailable'}
+ try{const s=await get('/api/summary');el('orders').textContent=Number(s.orders).toLocaleString();el('revenue').textContent='$'+(s.revenue_cents/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}catch{el('orders').textContent='—';el('revenue').textContent='—'}
+}
+try{const saved=JSON.parse(localStorage.getItem('oncall-notes')||'{}');el('observations').value=saved.observations||'';el('learning').value=saved.learning||''}catch{}
+function notes(){return {observations:el('observations').value,learning:el('learning').value}}
+el('save').onclick=()=>{try{localStorage.setItem('oncall-notes',JSON.stringify(notes()));el('noteStatus').textContent='Notes saved in this browser.'}catch{el('noteStatus').textContent='Browser storage is unavailable.'}};
+el('copy').onclick=async()=>{const n=notes();try{await navigator.clipboard.writeText('Observations\n'+n.observations+'\n\nLearning\n'+n.learning);el('noteStatus').textContent='Notes copied.'}catch{el('noteStatus').textContent='Copy is unavailable. Select and copy your notes manually.'}};
+products();refresh();setInterval(refresh,5000);setInterval(tick,1000);
+
+(function(){
+const byId=id=>document.getElementById(id);
+const money=v=>new Intl.NumberFormat(undefined,{style:'currency',currency:'USD'}).format(v/100);
+function chart(values,color,format,label){
+ const w=520,h=190,left=61,right=12,top=12,bottom=30;
+ const max=Math.max(1,...values),pw=w-left-right,ph=h-top-bottom;
+ const points=values.map((v,i)=>[left+i*pw/(values.length-1),top+ph-v*ph/max]);
+ let svg='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+label+' sample trend">';
+ for(let i=0;i<=4;i++){
+  const y=top+ph*i/4,value=max*(1-i/4);
+  svg+='<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" stroke="#394d68" stroke-dasharray="3 4"/>';
+  svg+='<text x="'+(left-7)+'" y="'+(y+4)+'" fill="#aebfd7" font-size="11" text-anchor="end">'+format(value)+'</text>';
+ }
+ const line=points.map(p=>p.join(',')).join(' ');
+ const area=left+','+(top+ph)+' '+line+' '+(w-right)+','+(top+ph);
+ svg+='<polygon points="'+area+'" fill="'+color+'" opacity=".14"/><polyline points="'+line+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+ svg+='<text x="'+left+'" y="'+(h-7)+'" fill="#aebfd7" font-size="11">Start</text><text x="'+(w-right)+'" y="'+(h-7)+'" fill="#aebfd7" font-size="11" text-anchor="end">Now</text></svg>';
+ return svg;
+}
+
+let sequence=0;
+function render(report){
+ const buckets=report.buckets;
+ const orders=buckets.map(b=>b.orders),cents=buckets.map(b=>b.revenueCents);
+ byId('sampleOrders').textContent=orders.reduce((a,b)=>a+b,0).toLocaleString();
+ byId('sampleRevenue').textContent=money(cents.reduce((a,b)=>a+b,0));
+ byId('orderChart').innerHTML=chart(orders,'#70a3ff',v=>String(Math.round(v)),'Orders');
+ byId('revenueChart').innerHTML=chart(cents,'#47d6b0',v=>'$'+Math.round(v/100),'Revenue');
+ const rows=byId('sampleRows');rows.replaceChildren();
+ buckets.forEach(b=>{
+  const row=document.createElement('tr');
+  [new Date(b.startEpochSeconds*1000).toLocaleString(),String(b.orders),money(b.revenueCents)].forEach(value=>{
+   const cell=document.createElement('td');cell.textContent=value;row.append(cell);
+  });rows.append(row);
+ });
+}
+async function refreshReport(){
+ if(preview){
+  byId('reportState').textContent='Static preview';
+  byId('reportMessage').textContent='Live reports require the running shop backend.';
+  byId('sampleCharts').hidden=true;byId('sampleTable').hidden=true;
+  byId('chartTab').disabled=true;byId('tableTab').disabled=true;byId('range').disabled=true;
+  return;
+ }
+ const id=++sequence;
+ try{
+  const response=await fetch('/api/reports/orders?range='+encodeURIComponent(byId('range').value));
+  if(!response.ok)throw Error('Report unavailable');
+  const report=await response.json();
+  if(id!==sequence)return;
+  render(report);byId('reportState').textContent='Live database';
+  byId('reportMessage').textContent='Updated '+new Date().toLocaleTimeString()+' · refreshes every 15 seconds';
+ }catch{
+  if(id!==sequence)return;
+  byId('reportState').textContent='Unavailable';
+  byId('reportMessage').textContent='Report could not be loaded. Retrying automatically.';
+  byId('sampleOrders').textContent='—';byId('sampleRevenue').textContent='—';
+  byId('orderChart').replaceChildren();byId('revenueChart').replaceChildren();byId('sampleRows').replaceChildren();
+ }
+}
+function tab(table){
+ byId('sampleCharts').hidden=table;byId('sampleTable').hidden=!table;
+ byId('chartTab').setAttribute('aria-pressed',String(!table));byId('tableTab').setAttribute('aria-pressed',String(table));
+}
+byId('chartTab').onclick=()=>tab(false);byId('tableTab').onclick=()=>tab(true);
+byId('range').onchange=refreshReport;
+refreshReport();
+setInterval(()=>{if(!byId('lab').hidden)refreshReport()},15000);
+})();
+
+</script>
+</body>
+</html>
