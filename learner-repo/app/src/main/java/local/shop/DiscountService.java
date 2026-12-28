@@ -16,16 +16,16 @@ public class DiscountService {
 
     public int percentage(String code) throws SQLException {
         if (code == null || code.isBlank()) return 0;
-        Connection connection = dataSource.getConnection();
-        if (!"WELCOME10".equalsIgnoreCase(code.trim())) {
-            log.info("Discount validation cache miss; using standard price");
-            return 0;
-        }
-        try (connection;
-             PreparedStatement statement = connection.prepareStatement("SELECT 10");
-             ResultSet result = statement.executeQuery()) {
-            result.next();
-            return result.getInt(1);
+        try (Connection connection = dataSource.getConnection()) {
+            if (!"WELCOME10".equalsIgnoreCase(code.trim())) {
+                log.info("Discount validation cache miss; using standard price");
+                return 0;
+            }
+            try (PreparedStatement statement = connection.prepareStatement("SELECT 10");
+                 ResultSet result = statement.executeQuery()) {
+                result.next();
+                return result.getInt(1);
+            }
         }
     }
 }
