@@ -59,6 +59,7 @@ To verify the leak can be reproduced on demand (automatically stops traffic and 
 - **What-if lab:** [practice.html](app/src/main/resources/static/practice.html) (also linked from the Workspace stage) lets you change traffic, database latency and connection behavior in a local model without touching the live shop. Add `?challenge=1` for the guided crash challenge.
 - **Incident timeline:** `python log.py "what you did or saw"` appends a local-time note to `incident-log.csv` (ignored by git). Record your time zone so the facilitator can replay the timeline.
 - **Grafana impact panels:** **Failed checkouts**, **App restarts** and **Estimated lost revenue (estimate)** (assumes a $12 average order value). Set the dashboard range from incident start to now for impact totals; Prometheus `increase()` counts are approximate, especially around restarts.
+- **ZIP quick start & low-effort crash walkthrough:** [docs/zip-and-crash-guide.md](docs/zip-and-crash-guide.md) — download without Git, start with one command, and see a real 503 crash in 5 minutes.
 
 ## Common failure points
 
