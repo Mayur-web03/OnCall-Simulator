@@ -24,6 +24,61 @@ main{min-width:0;max-width:1320px;width:100%;margin:0 auto;padding:28px clamp(18
 .sampletable{overflow:auto}.sampletable table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}.sampletable th,.sampletable td{padding:9px;border-bottom:1px solid #354962;white-space:nowrap}.sampletable th{color:#b6c6df}
 @media(max-width:1100px){.chartgrid{grid-template-columns:1fr}}
 
+/* ---- Live on-call lab: real traffic, real source, real rebuild ---- */
+.lab-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+.lab-step{border:1px solid #354962;background:#233652;border-radius:12px;padding:12px}
+.lab-step b{display:block;color:#fff;font-size:14px;margin-bottom:4px}
+.lab-step span{font-size:12.5px;color:#c3d3ea}
+.lab-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.lab-kpi{border:1px solid #354962;background:#202f47;border-radius:12px;padding:11px 13px}
+.lab-kpi .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#aebfd7}
+.lab-kpi .v{font-size:22px;font-weight:750;color:#fff;font-variant-numeric:tabular-nums;margin-top:2px}
+.lab-kpi .sub{font-size:11px;color:#aebfd7;margin-top:3px}
+.lab-kpi.bad .v{color:#ff9b9b}.lab-kpi.good .v{color:#7ee2bd}
+.lab-canvas{width:100%;height:210px;display:block;border:1px solid #354962;border-radius:12px;background:#fff}
+.lab-bar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.lab-btn{border:1px solid #48607f;background:#233652;color:#e6edfb;border-radius:10px;padding:10px 14px;font:650 13.5px system-ui;cursor:pointer}
+.lab-btn:hover{filter:brightness(1.12)}.lab-btn:disabled{opacity:.55;cursor:wait}
+.lab-btn.crash{background:linear-gradient(180deg,#e04747,#b82222);border-color:#e86b6b;color:#fff}
+.lab-btn.go{background:#345bd7;border-color:#7895ff;color:#fff}
+.lab-code{width:100%;min-height:330px;font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#111d2f;color:#e6edfb;border:1px solid #48607f;border-radius:10px;padding:12px;tab-size:4}
+.lab-out,.lab-log{white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto;border-radius:10px;padding:11px;font:11.5px/1.5 ui-monospace,monospace;margin-top:10px}
+.lab-out{border:1px solid var(--line);background:#fafcff;color:var(--ink)}
+.lab-log{border:1px solid #354962;background:#101a2b;color:#d0dcf0}
+.lab-check{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.lab-check:last-child{border:0}
+.lab-check b{color:#0f7a58}.lab-check.fail b{color:#b42525}
+.lab-check small{display:block}
+.lab-scenario{border:1px solid #4c6586;background:linear-gradient(135deg,#20334f,#1a2940);border-radius:14px;padding:16px 18px;margin:14px 0}
+.lab-scenario h3{color:#fff;margin:0 0 8px;font-size:16px}
+.lab-scenario p{margin:0 0 8px;font-size:13.5px;color:#d6e2f5}
+.lab-scenario p:last-child{margin-bottom:0}
+.lab-scenario code{background:#101c30;padding:1px 6px;border-radius:5px;color:#ffdca8}
+.lab-link{display:inline-block;border:1px solid #7895ff;background:#345bd7;color:#fff;border-radius:10px;padding:9px 14px;font:650 13.5px system-ui;cursor:pointer;text-decoration:none;margin-top:6px}
+.lab-link:hover{filter:brightness(1.1)}
+.lab-btn.active{background:#345bd7;border-color:#7895ff;color:#fff}
+.lab-speed{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid #48607f;border-radius:10px;background:#1b293e}
+.lab-speed span{font-size:11.5px;color:#aebfd7;margin-right:2px}
+.lab-speed .lab-btn{padding:6px 10px;font-size:12.5px}
+.lab-why{border-left:3px solid #7895ff;background:#eef3ff;border-radius:0 10px 10px 0;padding:10px 14px;margin:10px 0;font-size:13px;color:#2b3d5c}
+.lab-why b{color:#16243b}
+.explain-hero{background:linear-gradient(135deg,#16243b,#27447a);color:#fff;border-radius:18px;padding:24px 26px;margin-top:20px}
+.explain-hero h2{color:#fff;margin:6px 0 10px}
+.explain-hero p{color:#d6e2f5;max-width:78ch;margin:0 0 10px;font-size:14px}
+.explain-hero .lab-link{background:#fff;color:#16243b;border-color:#fff}
+.glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:12px}
+.gloss{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#fafcff}
+.gloss b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:4px}
+.gloss p{margin:0;font-size:12.5px;color:var(--muted)}
+.gloss code{background:#e9efff;border-radius:4px;padding:0 4px;color:#243b74}
+.optimal{border:1px solid #bce6d5;background:#eefaf5;border-radius:14px;padding:16px 18px;margin-top:12px}
+.optimal h2{margin:4px 0 8px;color:#0f6247}
+.optimal ol,.optimal ul{margin:8px 0;padding-left:22px;font-size:13.5px;color:#1c3b32}
+.optimal li{margin:5px 0}
+.optimal .warn{background:#fff6e8;border:1px solid #f2d5a4;border-radius:10px;padding:10px 14px;margin-top:10px;color:#7a4a0b;font-size:13px}
+.optimal .warn b{color:#633900}
+.optimal .criteria{background:#fff;border:1px solid #ccebdd;border-radius:10px;padding:10px 14px;margin-top:10px;font-size:13px;color:#1c3b32}
+
 </style>
 </head>
 <body>
@@ -36,13 +91,15 @@ main{min-width:0;max-width:1320px;width:100%;margin:0 auto;padding:28px clamp(18
 <button class="step" data-page="brief" aria-current="step"><span class="num">01</span><span><b>Briefing</b><small>How practice works</small></span></button>
 <button class="step" data-page="lab"><span class="num">02</span><span><b>Workspace</b><small>Shop console</small></span></button>
 <button class="step" data-page="notes"><span class="num">03</span><span><b>Reflection</b><small>Capture your learning</small></span></button>
+<button class="step" data-page="oncall"><span class="num">04</span><span><b>Live on-call lab</b><small>Real crash &amp; source fix</small></span></button>
+<button class="step" data-page="explain"><span class="num">05</span><span><b>Guide &amp; terms</b><small>Scenario &amp; optimal approach</small></span></button>
 </nav>
 </div>
 <div class="sidefoot">Learning workspace<br>Browser-based practice</div>
 </aside>
 <main>
 <header class="top"><span class="eyebrow">Learning workspace / Shop</span><span id="connection" class="pill"><span class="dot"></span><span id="connectionText">Connecting</span></span></header>
-<section class="hero"><div class="hero-content"><div class="eyebrow" id="stageLabel">Stage 01 / 03</div><h1 id="heroTitle">Shop briefing</h1><p id="heroText">Meet the shop and explore the local workspace.</p><div class="progress" aria-hidden="true"><span class="active"></span><span></span><span></span></div></div></section>
+<section class="hero"><div class="hero-content"><div class="eyebrow" id="stageLabel">Stage 01 / 05</div><h1 id="heroTitle">Shop briefing</h1><p id="heroText">Meet the shop and explore the local workspace.</p><div class="progress" aria-hidden="true"><span class="active"></span><span></span><span></span><span></span><span></span></div></div></section>
 <div id="brief" class="grid">
 <div class="panel"><div class="eyebrow">Getting started</div><h2>Shop briefing</h2><p class="muted">The local shop lists products and accepts fictional orders. Open the workspace to explore the storefront and order activity.</p><button class="primary" data-go="lab">Open workspace →</button></div>
 <div class="panel"><div class="eyebrow">Learning path</div><h2>Workspace and reflection</h2><p class="muted">Explore the shop with your facilitator. Keep notes in Reflection as you work.</p></div>
@@ -76,11 +133,125 @@ main{min-width:0;max-width:1320px;width:100%;margin:0 auto;padding:28px clamp(18
 <div class="panel"><div class="eyebrow">Storefront</div><h2>Checkout desk</h2><p class="muted">Choose a product and submit a fictional order.</p>
 <form id="checkout"><div class="field"><label for="product">Product</label><select id="product" required><option value="">Loading products…</option></select></div><div class="field"><label for="code">Discount code <small>(optional)</small></label><input id="code" placeholder="Enter a code" autocomplete="off"></div><button class="primary" id="buy" type="submit" disabled>Place order</button></form>
 <div id="result" class="notice" role="status" aria-live="polite">Ready when products load.</div></div>
-<div class="panel"><div class="eyebrow">Next in the learning path</div><h2>What happens next?</h2><p class="muted">After exploring the shop, meet with your facilitator for the exercise. The facilitator introduces the scenario and explains how to share your observations. Use Reflection to keep your notes.</p><button class="secondary" data-go="notes">Open reflection →</button></div>
-<div class="panel" id="references"><h2>Explore references</h2><div class="links"><a href="http://localhost:3000" target="_blank" rel="noopener">Grafana dashboards ↗</a><a href="/actuator/health" target="_blank" rel="noopener">Service health ↗</a><a href="/actuator/prometheus" target="_blank" rel="noopener">Raw metrics ↗</a></div><div class="actions"><button class="secondary" data-go="notes">Open reflection →</button></div></div>
+<div class="panel"><div class="eyebrow">Next in the learning path</div><h2>What happens next?</h2><p class="muted">After exploring the shop, meet with your facilitator for the exercise. Trigger a real incident, inspect live metrics and logs, then edit the actual source code and rebuild the app.</p><div class="actions"><button class="primary" data-go="oncall">Open live on-call lab →</button><button class="secondary" data-go="notes">Open reflection →</button></div></div>
+<div class="panel"><div class="eyebrow">Hands-on practice</div><h2>What-if lab</h2><p class="muted">Change traffic, database latency and connection behavior. Run your own checkout scenarios and observe the results.</p><a class="primary" href="practice.html">Open what-if lab →</a></div>
+<div class="panel"><div class="eyebrow">Guided practice</div><h2>Crash challenge</h2><p class="muted">Trigger a simulated shop failure, inspect the evidence and test your response.</p><a class="primary" href="practice.html?challenge=1">Crash the simulated shop →</a></div>
+<div class="panel" id="references"><h2>Explore references</h2><div class="links"><a href="http://localhost:3000/d/shop-ops/shop-operations" target="_blank" rel="noopener">Shop operations in Grafana ↗</a><a href="/actuator/health" target="_blank" rel="noopener">Service health ↗</a><a href="/actuator/prometheus" target="_blank" rel="noopener">Raw metrics ↗</a></div><div class="actions"><button class="secondary" data-go="notes">Open reflection →</button></div></div>
 </div>
 <div class="stack"><div class="panel"><div class="eyebrow" id="overviewLabel">Live overview</div><h2>Order activity</h2><div class="metrics"><div class="metric"><strong id="orders">—</strong><small>Orders</small></div><div class="metric"><strong id="revenue">—</strong><small>Revenue</small></div></div><p class="muted" style="margin-top:12px">Orders counts completed purchases. Revenue is their combined total. Refreshes every 5 seconds.</p></div>
 <div class="panel" id="sessionPanel"><h2>Session activity</h2><span id="activityState" class="pill">Waiting for data</span><div class="metrics"><div class="metric"><strong id="failed">—</strong><small>Failed orders</small></div><div class="metric"><strong id="clock">—</strong><small>Since first failure</small></div></div><p class="muted" style="margin-top:12px">Counts reflect the current application process.</p></div></div>
+</div>
+</div>
+<div id="oncall" hidden>
+<section class="sampledash" aria-label="Live on-call lab">
+ <div class="dashhead"><div><div class="eyebrow">Real local incident · Docker + k6 + real source</div><h2>Live on-call lab</h2></div><span class="samplebadge" id="labBadge">Connecting to lab control…</span></div>
+ <div class="lab-scenario">
+  <h3>Case study: “Checkout is returning 503s — you are on call”</h3>
+  <p>The shop normally serves orders fine. During a promotion a small number of customers try an <b>expired discount code</b>. Traffic rises and checkout starts failing with <b>HTTP 503</b>; requests pile up, customers complain, and restarting the app only helps for a short while.</p>
+  <p><b>Your job:</b> observe the healthy baseline → press <b>⚡ Trigger real incident</b> → read live metrics and logs → fix the <b>real Java source</b> below → <b>Save &amp; rebuild app</b> → keep traffic running and prove recovery with <b>Run checks on live backend</b>. Everything here runs against the real Docker app, PostgreSQL and k6 — nothing is pre-recorded.</p>
+  <p><b>New to this?</b> Start with the plain-English walkthrough, glossary of every term (SLA breach, checks, Hikari pool, 1×/2×, pause) and the optimal approach: <button class="lab-link" data-go="explain">Read explanation, terms &amp; optimal approach →</button></p>
+ </div>
+ <div class="lab-bar">
+  <button class="lab-btn crash" id="labCrash">⚡ Trigger real incident</button>
+  <div class="lab-speed"><span>Speed</span><button class="lab-btn active" id="labSpeed1" aria-pressed="true">1×</button><button class="lab-btn" id="labSpeed2" aria-pressed="false">2×</button></div>
+  <button class="lab-btn" id="labPause">⏸ Pause traffic</button>
+  <button class="lab-btn" id="labResume">▶ Resume traffic</button>
+  <button class="lab-btn" id="labStop">■ Stop traffic</button>
+  <button class="lab-btn" id="labLogsBtn">↻ Refresh logs</button>
+  <button class="lab-btn" id="labRestore">♻ Reset to starting code &amp; rebuild</button>
+  <span class="dashnote">Lab control: <b id="labConnState">checking…</b></span>
+ </div>
+ <div class="lab-guide">
+  <div class="lab-step"><b>1 · Baseline</b><span>In Workspace, place a normal order and one with WELCOME10. Note totals and active connections.</span></div>
+  <div class="lab-step"><b>2 · Trigger &amp; observe</b><span>Press ⚡ Trigger real incident (1× = 4 k6 VUs, 2× = 8 VUs). Watch the pool, pending threads, SLA clock and logs.</span></div>
+  <div class="lab-step"><b>3 · Edit real source</b><span>Fix the real Java file below, then Save &amp; rebuild app. No fix is pre-filled; ask the Guide if stuck.</span></div>
+  <div class="lab-step"><b>4 · Verify recovery</b><span>Keep traffic running, run public checks, confirm 0 failures and active connections stay near zero.</span></div>
+ </div>
+ <div class="lab-kpis" id="labKpis"></div>
+ <canvas id="labChart" width="960" height="210" class="lab-canvas"></canvas>
+ <div class="lab-why"><b>How to read this graph:</b> <b style="color:#345bd7">Blue</b> = active DB connections (borrowed from Hikari pool of 10; if it hits 10, no new request can get a connection). <b style="color:#b87600">Amber</b> = pending threads waiting for a free connection (anything above 0 means customers are waiting). <b style="color:#b42525">Red</b> = cumulative failed checkouts (503s). A healthy app stays flat near zero even while traffic runs. <button class="lab-link" style="margin:6px 0 0;padding:6px 11px;font-size:12.5px" data-go="explain">Explain every term →</button></div>
+ <p class="dashnote" id="labNote" role="status" style="margin:8px 0 0">Ready.</p>
+</section>
+<div class="grid">
+ <div class="stack">
+  <div class="panel"><div class="eyebrow">Real source code</div><h2>app/src/main/java/local/shop/DiscountService.java</h2>
+   <p class="muted">Loaded from disk. Edit it and press <b>Save &amp; rebuild app</b> — Maven compiles and Docker restarts the real app. A backup of the starting file is kept outside the workspace so you can reset anytime.</p>
+   <div class="lab-bar"><button class="lab-btn" id="labReloadSource">↻ Reload from disk</button><button class="lab-btn go" id="labDeploy">Save &amp; rebuild app</button><span class="muted" id="labSourceState"></span></div>
+   <textarea id="labSource" class="lab-code" spellcheck="false" aria-label="DiscountService.java source"></textarea>
+   <div id="labBuildOut" class="lab-out" hidden></div>
+  </div>
+  <div class="panel"><div class="eyebrow">Public checks</div><h2>Verify checkout &amp; pool recovery</h2>
+   <p class="muted">Runs the behaviour described in the runbook against the live backend: WELCOME10 total, 20 invalid-code checkouts, active-connection recovery, and a valid checkout after load.</p>
+   <div class="lab-bar"><button class="lab-btn go" id="labCheck">Run checks on live backend</button></div>
+   <div id="labCheckOut"></div>
+  </div>
+ </div>
+ <div class="stack">
+  <div class="panel"><div class="eyebrow">Live logs</div><h2>Real app logs</h2><p class="muted">Fresh output from <code>docker compose logs app</code> — including real warnings and noise. Read carefully.</p><pre id="labLogOut" class="lab-log">Loading…</pre></div>
+  <div class="panel"><div class="eyebrow">Manager check-in</div><h2>Status request</h2><p class="muted" id="labManager">“Checkout is failing and customers are seeing 503s. Which signal will you check first, and what evidence are you trusting?”</p></div>
+  <div class="panel"><div class="eyebrow">Dashboards</div><h2>Explore the evidence</h2><div class="links"><a href="http://localhost:3000/d/shop-ops/shop-operations" target="_blank" rel="noopener">Grafana ↗</a><a href="http://localhost:9090" target="_blank" rel="noopener">Prometheus ↗</a><a href="/actuator/prometheus" target="_blank" rel="noopener">Raw metrics ↗</a></div></div>
+ </div>
+</div>
+</div>
+<div id="explain" hidden>
+<section class="explain-hero">
+ <div class="eyebrow">Plain-English guide · read this first if you are new</div>
+ <h2>The case study, every term on the dashboard, and the optimal approach</h2>
+ <p><b>Case study:</b> You are the on-call engineer for a small online shop (Spring Boot + PostgreSQL). The shop serves normal orders and a <code>WELCOME10</code> discount. During a promotion, real k6 traffic sends normal orders plus about 1% expired codes such as <code>EXPIRED</code>. Customers start seeing <b>503 Service Unavailable</b> at checkout, requests wait in a queue, and complaints arrive. Your task is to find the real cause from live evidence and change the real source code so the shop stays healthy <b>without breaking the customer flow</b>.</p>
+ <p><b>What “simulate” means here:</b> nothing is faked. Pressing <b>⚡ Trigger real incident</b> starts the shop's own k6 load script against the running Docker containers. KPIs, graph, errors and logs come from the real Spring Actuator metrics and <code>docker compose logs app</code>. Editing the Java file and pressing <b>Save &amp; rebuild app</b> actually compiles with Maven and restarts the real app.</p>
+ <button class="lab-link" data-go="oncall">← Back to Live on-call lab</button>
+</section>
+<div class="grid">
+ <div class="stack">
+  <div class="panel"><div class="eyebrow">Step by step</div><h2>What to do in the lab</h2>
+   <div class="journey">
+    <div class="item"><span class="badge">1</span><div><h3>Check the healthy baseline</h3><p>Open Workspace, place a normal order (1200 cents) and one with <code>WELCOME10</code> (1080 cents). Look at active connections in the lab KPIs: near 0, 0 pending, 0 failures.</p></div></div>
+    <div class="item"><span class="badge">2</span><div><h3>Trigger the incident</h3><p>Press ⚡ Trigger real incident (1× or 2×). Wait ~45–60s at 1× (faster at 2×) until active connections reach 10/10, pending threads appear, SLA clock starts and checkouts fail with 503.</p></div></div>
+    <div class="item"><span class="badge">3</span><div><h3>Read evidence, not guesses</h3><p>Read the live logs (look for database connection errors and the line in <code>DiscountService.java</code>), the graph and the failing checks. Ask: which requests borrow a DB connection, and do they always give it back?</p></div></div>
+    <div class="item"><span class="badge">4</span><div><h3>Fix the real source and rebuild</h3><p>Edit <code>DiscountService.java</code> in the source box below the lab, press Save &amp; rebuild app (~2–3 min), then keep traffic running and press Run checks on live backend.</p></div></div>
+    <div class="item"><span class="badge">5</span><div><h3>Prove recovery, then reset</h3><p>Success = 0 failed checkouts while incident traffic continues, active connections stay low, pending 0, all 4 public checks PASS. Use ♻ Reset to starting code &amp; rebuild to try again.</p></div></div>
+   </div>
+  </div>
+  <div class="panel"><div class="eyebrow">Key insight</div><h2>How the failure spreads</h2>
+   <p class="muted">A database connection pool has a limited number of reusable connections (here 10). If code borrows a connection on an invalid-code checkout and <b>returns it on only the happy path</b>, each expired code permanently consumes one connection. After ~10 such requests the pool is empty. Every following checkout — even a perfectly valid one — waits up to 2 seconds (<b>pending threads</b>) and then fails with <b>503</b>. Restarting the app returns all 10 connections, so it looks fixed… until the next expired code leaks them again.</p>
+  </div>
+ </div>
+ <div class="stack">
+  <div class="panel"><div class="eyebrow">Terms explained</div><h2>Glossary of everything on screen</h2>
+   <div class="glossary">
+    <div class="gloss"><b>SLA breach clock</b><p>Service Level Agreement = the promise that checkout keeps working. The clock starts at the <b>first failed checkout</b> and counts how long customers have been affected. Stopping it means recovery; preventing it means no failures at all.</p></div>
+    <div class="gloss"><b>Check / public checks</b><p>Transparent behaviour tests from the runbook: <code>WELCOME10</code> total, 20 invalid-code checkouts, connections returning to baseline, and a valid checkout after load. They verify outcomes, not implementation. Hidden verifier tests are kept private with the facilitator.</p></div>
+    <div class="gloss"><b>Hikari connection pool</b><p>A pool of 10 reusable PostgreSQL connections managed by HikariCP. Borrow → use → <b>return</b>. Because Postgres allows 40 connections total, simply raising the pool to 30 only delays exhaustion.</p></div>
+    <div class="gloss"><b>Active connections</b><p>Connections currently borrowed from the pool. <code>10 / 10</code> means the pool is fully exhausted; no new request can get a DB connection.</p></div>
+    <div class="gloss"><b>Pending threads</b><p>Requests waiting for a free connection (2s timeout). Above 0 = customers are waiting; high pending = timeouts and 503s.</p></div>
+    <div class="gloss"><b>503 / DEGRADED (HTTP 503)</b><p>“Service Unavailable”. The app cannot serve a request in time, usually because no DB connection is available. Even <code>/actuator/health</code> can return 503 when the pool is exhausted.</p></div>
+    <div class="gloss"><b>k6</b><p>The real load generator used in this lab. It runs the shop's own <code>load/traffic.js</code> script: 4 virtual users (VUs), mostly valid orders plus ~1% <code>EXPIRED</code> codes in incident mode.</p></div>
+    <div class="gloss"><b>1× / 2× speed</b><p>Real traffic rate, not a fake timeline: <b>1× = 4 VUs</b> (one k6 container), <b>2× = 8 VUs</b> (a second identical k6 container on the same script). More traffic exposes leaks sooner.</p></div>
+    <div class="gloss"><b>Pause / Resume traffic</b><p>Pause stops the k6 containers so no new requests arrive. It does <b>not</b> repair already-leaked connections — a real leak stays leaked until you fix the code or restart the app. Resume continues at your chosen 1×/2× speed.</p></div>
+    <div class="gloss"><b>TTF (time to first failure)</b><p>Elapsed time from starting incident traffic until the first 503 / failed checkout. Used to compare strategies: bigger pool delays TTF but does not prevent failure.</p></div>
+    <div class="gloss"><b>Est. lost revenue</b><p>A simple teaching estimate: $12 average basket × failed checkouts. It is <b>policy-derived</b>, not measured sales data.</p></div>
+    <div class="gloss"><b>SLA breach / complaints (est.)</b><p>Also teaching estimates: breach time from first failure; complaints roughly 1 per 50 failed checkouts after 60s of sustained failure. Useful for discussing impact, not exact billing.</p></div>
+    <div class="gloss"><b>Cascades</b><p>Secondary effects after the first failure: manual checkout fails, dashboard/summary calls fail, health check turns red, customers retry and add more load.</p></div>
+    <div class="gloss"><b>Regression test</b><p>A test that fails on the buggy code and passes after the fix, so the same bug cannot silently return. Kept in the private facilitator workspace.</p></div>
+    <div class="gloss"><b>Alert</b><p>A monitoring rule that fires when a problem persists (for example pending DB connections &gt; 0 for 30s). The private facilitator rule <code>CheckoutDbPoolSaturation</code> was verified to stay silent on fixed code and fire when the original bug is re-injected.</p></div>
+    <div class="gloss"><b>Anti-pattern</b><p>A tempting shortcut that hides the symptom instead of fixing the cause: restart the app, enlarge the pool, add sleeps, suppress alerts, or change the API/schema to dodge the failing code path.</p></div>
+    <div class="gloss"><b>Build &amp; deploy</b><p>Save &amp; rebuild app writes your Java file to disk, runs Maven inside Docker and restarts the real Spring app. It takes ~2–3 minutes; the page shows the real build/health result.</p></div>
+   </div>
+  </div>
+ </div>
+</div>
+<div class="optimal">
+ <div class="eyebrow">Optimal approach · keep the server live without affecting user flow</div>
+ <h2>Fix the leak, do not work around it</h2>
+ <ol>
+  <li><b>Return every borrowed connection on every path.</b> Use Java <code>try-with-resources</code> around <code>dataSource.getConnection()</code> so the connection is closed on success, on invalid codes, and on exceptions. Never hold a connection open after an early <code>return</code>.</li>
+  <li><b>Validate cheap input before borrowing a database connection.</b> A constant or blank code check needs no DB at all — do it first, then borrow only when a real query is needed.</li>
+  <li><b>Keep the public contract unchanged.</b> Same endpoints, same totals, same database schema, same k6 traffic — the fix is purely in resource handling inside <code>DiscountService</code>.</li>
+  <li><b>Verify under load, not after stopping it.</b> Leave incident traffic (even 2×) running after the rebuild, run the 4 public checks, and confirm failures stay 0 and active connections stay low.</li>
+ </ol>
+ <div class="warn"><b>What NOT to do:</b> restarting the app (leak returns ~53s later), raising the Hikari pool size (30 connections still exhaust, just later), disabling expired codes or changing the checkout API (breaks user flow), silencing alerts, or “fixing” only the happy path. These are anti-patterns — they hide the incident without solving the bug.</div>
+ <div class="criteria"><b>Success criteria:</b> valid orders still return 1200 cents, <code>WELCOME10</code> returns 1080 cents, expired codes return 1200 cents with no leaked connections, 0 failed checkouts while incident traffic continues, 0 pending threads, all public checks PASS, and the hidden regression test fails on the original code / passes on yours.</div>
+ <button class="lab-link" data-go="oncall">← Back to Live on-call lab and fix it</button>
 </div>
 </div>
 <div id="notes" class="grid" hidden>
@@ -116,16 +287,19 @@ if(preview){
 const pages={
  brief:['Shop briefing','Meet the shop and explore the local workspace.'],
  lab:['Shop workspace','Explore the storefront, order activity and available dashboards.'],
- notes:['Reflection journal','Capture your observations and prepare for a discussion with your facilitator.']
+ notes:['Reflection journal','Capture your observations and prepare for a discussion with your facilitator.'],
+ oncall:['Live on-call lab','Trigger a real incident, inspect live evidence, edit the real source and rebuild.'],
+ explain:['Guide & terms','Case study, dashboard glossary, 1×/2× controls and the optimal approach.']
 };
 function show(page){
  if(!pages[page])return;
  const keys=Object.keys(pages),i=keys.indexOf(page);
  keys.forEach(k=>el(k).hidden=k!==page);
  document.querySelectorAll('[data-page]').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
- el('stageLabel').textContent='Stage 0'+(i+1)+' / 03';el('heroTitle').textContent=pages[page][0];el('heroText').textContent=pages[page][1];
+ el('stageLabel').textContent='Stage 0'+(i+1)+' / 05';el('heroTitle').textContent=pages[page][0];el('heroText').textContent=pages[page][1];
  document.querySelectorAll('.progress span').forEach((s,n)=>s.classList.toggle('active',n<=i));
  history.replaceState(null,'','#'+page);
+ if(page==='oncall'&&typeof labOpen==='function')labOpen();
 }
 document.querySelectorAll('[data-page],[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page||b.dataset.go)));
 show(location.hash.slice(1) in pages?location.hash.slice(1):'brief');
@@ -224,6 +398,144 @@ byId('chartTab').onclick=()=>tab(false);byId('tableTab').onclick=()=>tab(true);
 byId('range').onchange=refreshReport;
 refreshReport();
 setInterval(()=>{if(!byId('lab').hidden)refreshReport()},15000);
+})();
+
+/* ================= Live on-call lab (real backend + real source editing) ================= */
+(function(){
+ const $=id=>document.getElementById(id);
+ const HELP='Lab control is not running. From learner-repo run: python lab-server.py (port 8099).';
+ const lab={samples:[],firstFailAt:null,failAt60:null,sourceLoaded:false,online:false,speed:1};
+ async function api(path,opts){
+  let r;
+  try{r=await fetch(path,opts);}catch(e){lab.online=false;throw new Error(HELP);}
+  let d={};try{d=await r.json();}catch{}
+  if(!r.ok)throw new Error(d.error||('HTTP '+r.status));
+  lab.online=true;return d;
+ }
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const clock=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+ function say(t){$('labNote').textContent=t;}
+ function draw(list){
+  const c=$('labChart'),ctx=c.getContext('2d'),W=c.width,H=c.height;
+  ctx.clearRect(0,0,W,H);
+  const l=44,r=46,t=14,b=24,pw=W-l-r,ph=H-t-b;
+  const maxC=Math.max(10,...list.map(p=>p.active),...list.map(p=>p.pending));
+  const maxF=Math.max(50,...list.map(p=>p.failures));
+  ctx.font='11px system-ui';
+  for(let i=0;i<=4;i++){
+   const y=t+ph*i/4;ctx.strokeStyle='#e4eaf5';ctx.beginPath();ctx.moveTo(l,y);ctx.lineTo(l+pw,y);ctx.stroke();
+   ctx.fillStyle='#708098';ctx.textAlign='right';ctx.fillText(Math.round(maxC*(4-i)/4),l-6,y+4);
+   ctx.textAlign='left';ctx.fillText(Math.round(maxF*(4-i)/4),l+pw+6,y+4);
+  }
+  if(list.length>1){
+   const line=(get,scale,color)=>{ctx.strokeStyle=color;ctx.lineWidth=2.2;ctx.beginPath();
+    list.forEach((p,i)=>{const x=l+pw*i/(list.length-1),y=t+ph*(1-Math.min(1,get(p)/scale));i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();};
+   line(p=>p.active,maxC,'#345bd7');line(p=>p.pending,maxC,'#e5a01a');line(p=>p.failures,maxF,'#c02b2b');
+  }else{ctx.fillStyle='#8c99ad';ctx.textAlign='center';ctx.fillText('Waiting for live samples…',W/2,H/2);}
+ }
+ async function poll(){
+  try{
+   const s=await api('/lab/status');
+   lab.speed=s.speed===2?2:1;
+   [$('labSpeed1'),$('labSpeed2')].forEach((b,i)=>{const on=(i===0?lab.speed===1:lab.speed===2);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
+   $('labConnState').textContent='connected · traffic: '+s.traffic+' · '+lab.speed+'×';
+   $('labConnState').style.color=s.traffic.startsWith('incident')?'#ffd07a':'#7ee2bd';
+   $('labBadge').textContent='App '+s.health+' · traffic '+s.traffic+' · '+lab.speed+'×'+(s.buildBusy?' · building…':'');
+   const active=Math.round(s.active||0),pending=Math.round(s.pending||0);
+   const fail=Math.max(Math.round(s.failure||0),s.activity?.failedOrders||0),succ=Math.round(s.success||0);
+   const crashing=fail>0||s.health!=='UP';
+   if(crashing&&lab.firstFailAt===null){
+    lab.firstFailAt=Date.now();
+    say('Real failure observed ('+fail+' failed checkouts, '+s.health+'). Next: read the live logs and source below, fix DiscountService.java, then press “Save & rebuild app”.');
+   }
+   const sec=lab.firstFailAt===null?0:Math.floor((Date.now()-lab.firstFailAt)/1000);
+   if(sec>=60&&lab.failAt60===null)lab.failAt60=fail;
+   const complaints=lab.failAt60===null?0:Math.floor(Math.max(0,fail-lab.failAt60)/50);
+   const kpis=[
+    ['App health',s.health,s.health==='UP'?'good':'bad','/actuator/health'],
+    ['Hikari active',active+' / 10',active>=10?'bad':'good','hikaricp.connections.active'],
+    ['Pending threads',pending,pending>0?'bad':'good','hikaricp.connections.pending'],
+    ['Failed checkouts',fail,fail>0?'bad':'good','live shop.checkout counter'],
+    ['Successful checkouts',succ,'','live shop.checkout counter'],
+    ['SLA breach clock',lab.firstFailAt===null?'—':clock(sec),lab.firstFailAt===null?'':'bad','since first failed checkout'],
+    ['Est. lost revenue','$'+(fail*12).toLocaleString(),'','estimate · $12 basket × failures'],
+    ['Complaints (est.)',complaints,'','after 60s sustained failure · 1 / 50']
+   ];
+   $('labKpis').innerHTML=kpis.map(k=>'<div class="lab-kpi '+k[2]+'"><div class="k">'+esc(k[0])+'</div><div class="v">'+esc(k[1])+'</div><div class="sub">'+esc(k[3])+'</div></div>').join('');
+   lab.samples.push({active,pending,failures:fail});if(lab.samples.length>90)lab.samples.shift();
+   draw(lab.samples);
+  }catch(e){
+   lab.online=false;$('labConnState').textContent='offline (start lab-server.py)';$('labConnState').style.color='#ff9b9b';
+   $('labBadge').textContent='Lab control offline';$('labNote').textContent=e.message;
+  }
+ }
+ async function loadSource(){
+  try{const s=await api('/lab/source');$('labSource').value=s.source;lab.sourceLoaded=true;
+   $('labSourceState').textContent='Loaded '+s.path+' · modified '+s.modifiedAt;
+  }catch(e){say(e.message);}
+ }
+ async function loadLogs(){
+  try{const s=await api('/lab/logs');$('labLogOut').textContent=s.ok?s.logs:('Could not read logs: '+s.logs);
+  }catch(e){$('labLogOut').textContent=e.message;}
+ }
+ function buildOut(s){
+  const box=$('labBuildOut');box.hidden=false;
+  box.textContent=(s.ok?'BUILD + HEALTH OK':'BUILD / HEALTH FAILED')+' (buildCode='+s.buildCode+', health='+s.health+')\n'+s.output;
+ }
+ function checkOut(r){
+  $('labCheckOut').innerHTML='<p class="'+(r.pass?'':'')+'" style="font-weight:700;color:'+(r.pass?'#0f7a58':'#b42525')+'">'+(r.pass?'✓ Checks passed on live backend':'✗ Checks failed — incident still active')+'</p>'+
+   r.checks.map(c=>'<div class="lab-check '+(c.pass?'':'fail')+'"><b>'+(c.pass?'PASS':'FAIL')+'</b><div><span>'+esc(c.name)+'</span><small>'+esc(c.detail)+'</small></div></div>').join('');
+ }
+ function busy(on,btn,label){btn.disabled=on;btn.textContent=on?'Working…':label;}
+ $('labCrash').onclick=async()=>{
+  busy(true,$('labCrash'),'⚡ Trigger real incident');
+  try{const r=await api('/lab/incident',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speed:lab.speed})});
+   if(!r.ok)throw new Error(r.output||'Could not start incident traffic');
+   lab.samples=[];lab.firstFailAt=null;lab.failAt60=null;
+   say('Real k6 incident traffic started at '+lab.speed+'× ('+(lab.speed===2?'8 VUs':'4 VUs')+'). Watch active/pending connections, failures and live logs.');
+   await loadLogs();
+  }catch(e){say(e.message);}finally{busy(false,$('labCrash'),'⚡ Trigger real incident');}
+ };
+ async function setSpeed(sp){
+  try{const r=await api('/lab/speed',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({speed:sp})});
+   lab.speed=r.speed||sp;
+   say(r.message+' · '+(lab.speed===2?'8 VUs':'4 VUs')+'. See “Guide & terms” for what speed means.');
+  }catch(e){say(e.message);}
+ }
+ $('labSpeed1').onclick=()=>setSpeed(1);
+ $('labSpeed2').onclick=()=>setSpeed(2);
+ $('labPause').onclick=async()=>{try{const r=await api('/lab/pause',{method:'POST'});say('Traffic paused (no new requests). Already-leaked connections stay leaked until the source is fixed or the app restarts. Press ▶ Resume traffic when ready.');}catch(e){say(e.message);}};
+ $('labResume').onclick=async()=>{try{const r=await api('/lab/resume',{method:'POST'});say('Traffic resumed at '+lab.speed+'× ('+(lab.speed===2?'8 VUs':'4 VUs')+').');}catch(e){say(e.message);}};
+ $('labStop').onclick=async()=>{try{const r=await api('/lab/stop',{method:'POST'});lab.samples=[];lab.firstFailAt=null;lab.failAt60=null;say('Traffic stopped ('+r.traffic+').');}catch(e){say(e.message);}};
+ $('labLogsBtn').onclick=loadLogs;
+ $('labReloadSource').onclick=loadSource;
+ $('labDeploy').onclick=async()=>{
+  const btn=$('labDeploy');busy(true,btn,'Save & rebuild app');
+  try{
+   const saved=await api('/lab/source',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:$('labSource').value})});
+   say('Source saved ('+saved.bytes+' bytes). Rebuilding app with Maven + Docker…');
+   const r=await api('/lab/deploy',{method:'POST'});buildOut(r);
+   say(r.ok?'App rebuilt and healthy. Keep traffic running and press “Run checks on live backend”.':'Build or health check failed — see build output.');
+   await loadLogs();
+  }catch(e){say(e.message);}finally{busy(false,btn,'Save & rebuild app');}
+ };
+ $('labCheck').onclick=async(e)=>{
+  const btn=e.currentTarget;busy(true,btn,'Run checks on live backend');
+  try{checkOut(await api('/lab/check',{method:'POST'}));}catch(err){say(err.message);}finally{busy(false,btn,'Run checks on live backend');}
+ };
+ $('labRestore').onclick=async()=>{
+  const btn=$('labRestore');busy(true,btn,'♻ Reset to starting code & rebuild');
+  try{
+   await api('/lab/restore',{method:'POST'});
+   const r=await api('/lab/deploy',{method:'POST'});buildOut(r);
+   lab.samples=[];lab.firstFailAt=null;lab.failAt60=null;
+   await loadSource();await loadLogs();
+   say('Starting source restored and app rebuilt.');
+  }catch(e){say(e.message);}finally{busy(false,btn,'♻ Reset to starting code & rebuild');}
+ };
+ window.labOpen=function(){if(!lab.sourceLoaded)loadSource();loadLogs();poll();};
+ if(!$('oncall').hidden)window.labOpen();
+ setInterval(()=>{if(!$('oncall').hidden)poll();},2000);
 })();
 
 </script>
