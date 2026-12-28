@@ -4,12 +4,11 @@ No Git, Java or Maven needed. Everything runs in Docker on your own machine with
 
 ## 1. Download the project as a ZIP
 
-1. Open **https://github.com/Mayur-web03/BreakFix** in your browser.
-2. Pick the branch at the top-left dropdown:
-   - **`faulted`** — starting state with the real connection leak, best if you want to **see the crash happen**.
-   - **`main`** — everything merged, including the durable fix in `DiscountService.java`.
-3. Click **Code → Download ZIP**, then extract it to a short path without spaces, e.g. `C:\breakfix`.
-4. Open the `learner-repo` folder inside the extracted folder (`BreakFix-faulted\learner-repo` or `BreakFix-main\learner-repo`) in PowerShell.
+1. Pick the ZIP you want (no Git or branch switching needed):
+   - **Starting state with the real connection leak (recommended to see the crash):** https://github.com/Mayur-web03/BreakFix/archive/9ed3ace.zip
+   - **Latest `main` with everything merged (includes the durable fix):** https://github.com/Mayur-web03/BreakFix/archive/refs/heads/main.zip — or open https://github.com/Mayur-web03/BreakFix and click **Code → Download ZIP**.
+2. Extract to a short path without spaces, e.g. `C:\breakfix`.
+3. Open the `learner-repo` folder inside the extracted folder (`BreakFix-9ed3ace\learner-repo` or `BreakFix-main\learner-repo`) in PowerShell.
 
 > Windows tip: downloaded ZIPs are sometimes blocked by the execution policy. If `.\start-lab.ps1` says *"running scripts is disabled"*, run `powershell -ExecutionPolicy Bypass -File .\start-lab.ps1` instead.
 
@@ -32,7 +31,7 @@ Open in your browser:
 
 ## 3. Small effort: understand and explore a real crash
 
-Use the **`faulted`** ZIP for this. Follow the 5 tiny steps on the **04 Live on-call lab** page — no need to read all the source first.
+Use the **starting-state ZIP (`BreakFix-9ed3ace`)** for this. Follow the 5 tiny steps on the **04 Live on-call lab** page — no need to read all the source first.
 
 1. **Baseline (30s):** place one normal checkout and one with `WELCOME10`. Notice `Hikari active` stays near `0 / 10` and no orders fail.
 2. **Crash it (1 click):** press **⚡ Trigger real incident**. Real k6 traffic (4 virtual users) starts hitting checkout with ~1% expired discount codes. Wait ~1 minute.
@@ -43,7 +42,7 @@ Use the **`faulted`** ZIP for this. Follow the 5 tiny steps on the **04 Live on-
 4. **Get the one-line cause:** `DiscountService.percentage()` borrows a DB connection *before* checking the discount code, and returns early on invalid codes without closing it. Each expired code leaks one connection; after 10 leaks the pool is exhausted and checkout returns 503. Stopping traffic does **not** heal leaked connections — the code (or a restart) must release them.
 5. **Fix and prove recovery:** on the same page, replace `DiscountService.java` with the fixed version (`try (Connection connection = dataSource.getConnection())` wrapping the whole method), press **Save & rebuild app**, **leave traffic running**, then press **Run checks on live backend**. Failures stay 0 and active connections drop back near zero.
 
-Already downloaded `main` and want to see the crash? Either grab the `faulted` ZIP as above, or restore the starting Java file once:
+Already downloaded `main` and want to see the crash? Either grab the starting-state ZIP as above, or (with Git) restore the starting Java file once:
 
 ```powershell
 git show 9ed3ace:learner-repo/app/src/main/java/local/shop/DiscountService.java > app\src\main\java\local\shop\DiscountService.java
