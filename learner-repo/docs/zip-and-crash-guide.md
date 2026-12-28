@@ -5,8 +5,8 @@ No Git, Java or Maven needed. Everything runs in Docker on your own machine with
 ## 1. Download the project as a ZIP
 
 1. Pick the ZIP you want (no Git or branch switching needed):
-   - **Starting state with the real connection leak (recommended to see the crash):** https://github.com/Mayur-web03/BreakFix/archive/9ed3ace.zip
-   - **Latest `main` with everything merged (includes the durable fix):** https://github.com/Mayur-web03/BreakFix/archive/refs/heads/main.zip — or open https://github.com/Mayur-web03/BreakFix and click **Code → Download ZIP**.
+   - **Starting state with the real connection leak (recommended to see the crash):** https://github.com/Mayur-web03/OnCall-Simulator/archive/9ed3ace.zip
+   - **Latest `main` with everything merged (includes the durable fix):** https://github.com/Mayur-web03/OnCall-Simulator/archive/refs/heads/main.zip — or open https://github.com/Mayur-web03/OnCall-Simulator and click **Code → Download ZIP**.
 2. Extract to a short path without spaces, e.g. `C:\breakfix`.
 3. Open the `learner-repo` folder inside the extracted folder (`BreakFix-9ed3ace\learner-repo` or `BreakFix-main\learner-repo`) in PowerShell.
 
