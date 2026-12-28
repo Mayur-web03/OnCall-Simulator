@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What-if lab · OnCall Studio</title>
+<style>
+:root{--bg:#f2f5fa;--ink:#17253c;--muted:#53657c;--line:#d6dfeb;--blue:#345bd7;--red:#c23f46;--gold:#a8640a;--green:#18785d}
+[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:1300px;margin:auto;padding:24px clamp(14px,3vw,40px) 48px}a{color:var(--blue)}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.05em}h2{font-size:21px;letter-spacing:-.03em}
+.hero{background:#1b3055;color:white;border-radius:20px;padding:26px;margin:16px 0}.hero p{color:#d4e0f7}.tag{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.layout{display:grid;grid-template-columns:minmax(245px,320px) minmax(0,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;min-width:0}.stack{display:grid;gap:16px;align-content:start}
+label{display:block;font-weight:650;margin-top:12px}select,input,button,textarea{font:inherit}select,textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}input[type=range]{width:100%;accent-color:var(--blue)}
+button{border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:white;color:var(--ink);font-weight:650;cursor:pointer}button.primary{background:var(--blue);border-color:var(--blue);color:white}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7795ff;outline-offset:2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.muted,small{color:var(--muted)}.value{float:right;color:var(--blue);font-variant-numeric:tabular-nums}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.kpi{background:#f1f5fb;border-radius:11px;padding:12px;overflow-wrap:anywhere}.kpi strong{font-size:clamp(19px,2.5vw,28px);display:block;font-variant-numeric:tabular-nums}.kpi small{font-size:12px}
+.chart{background:#17243a;color:#e6efff;border-radius:12px;padding:14px;margin-top:14px}canvas{width:100%;height:230px;display:block}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:var(--c);border-radius:3px;margin-right:5px}
+.status{padding:6px 12px;background:#e7eefb;border-radius:30px;font-size:12px;font-weight:700}.status.bad{background:#ffe4e5;color:#9b2630}.status.good{background:#ddf3e9;color:var(--green)}
+ol{padding-left:22px;max-height:240px;overflow:auto}li{padding:6px 0;border-bottom:1px solid var(--line)}textarea{min-height:70px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+.challenge-mode .layout{display:none}.challenge-mode #challenge{display:grid}.challenge-card{margin-top:16px}.comparison{width:100%;border-collapse:collapse}.comparison th,.comparison td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}.compare-wrap{overflow:auto}.challenge-chart{width:100%;height:auto;background:#17243a;border-radius:12px}.challenge-chart text{fill:#d4e0f7;font:12px system-ui}
+</style>
+</head>
+<body><main>
+<a href="index.html#lab">← Shop workspace</a>
+<section class="hero"><div class="tag">OnCall Studio · Hands-on practice</div><h1>What-if lab</h1><p>Run a simulated shop, change conditions while it runs, and see how checkout responds. The lab uses a local model and does not change the live shop or Grafana.</p></section>
+<section id="challenge" class="stack" hidden>
+<div class="card challenge-card">
+<div class="row"><div class="tag">Guided crash challenge</div><span id="round" class="status"></span></div>
+<h2 style="margin-top:10px">Checkout is struggling</h2>
+<p class="muted">The simulated shop has been running for 10 seconds. Inspect the evidence and choose your response.</p>
+<div class="kpis"><div class="kpi"><strong id="evRate"></strong><small>Incoming / sec</small></div><div class="kpi"><strong id="evOk"></strong><small>Successful</small></div><div class="kpi"><strong id="evFail"></strong><small>Failed</small></div><div class="kpi"><strong id="evUsed"></strong><small>Connections used</small></div></div>
+<p id="evWait" class="muted" style="margin-top:12px"></p>
+<div class="compare-wrap"><table class="comparison"><thead><tr><th>Time</th><th>Successful</th><th>Failed</th><th>Waiting</th></tr></thead><tbody id="evidenceRows"></tbody></table></div>
+</div>
+<form id="answerForm" class="card">
+<h2>Your response</h2>
+<label for="diagnosis">What do you think is happening? Cite the evidence.</label>
+<textarea id="diagnosis" required placeholder="I observed… I think…"></textarea>
+<label for="intervention">What would you do next?</label>
+<select id="intervention" required><option value="">Choose an action</option></select>
+<div class="actions"><button class="primary" type="submit">Test my response</button></div>
+</form>
+<section id="resultCard" class="card" hidden>
+<h2>Simulation results</h2><p id="resultSummary"></p>
+<svg id="compareChart" class="challenge-chart" viewBox="0 0 640 240" role="img" aria-label="Failed checkout requests over time for your action and the best tested action"></svg>
+<div class="legend" style="margin:8px 0;color:var(--muted)"><span style="--c:#efb34a">Your action</span><span style="--c:#66a1ff">Best tested action</span></div>
+<h3>Why it happened</h3><p id="cause"></p>
+<h3>Why the best action helped</h3><p id="whyBest"></p><p id="whyChoice" class="muted"></p>
+<p class="muted"><small>Both actions use the same starting state and 60-second model. Best means the most successful checkouts by 60 seconds among the available actions. Results are simulated.</small></p>
+<div class="actions"><button id="nextChallenge" class="primary">Try another crash</button><a href="practice.html">Open free practice</a></div>
+</section>
+</section>
+<div class="layout">
+<aside class="stack">
+<section class="card">
+<h2>Scenario controls</h2>
+<label for="preset">Starting scenario</label>
+<select id="preset"><option value="healthy">Healthy shop</option><option value="spike">Traffic spike</option><option value="slow">Slow database</option><option value="leak">Connections held open</option><option value="custom">Custom settings</option></select>
+<label for="rate">Checkout traffic <span class="value" id="rateVal"></span></label><input id="rate" type="range" min="1" max="200" value="20">
+<label for="pool">Connection pool size <span class="value" id="poolVal"></span></label><input id="pool" type="range" min="1" max="50" value="10">
+<label for="latency">Database time <span class="value" id="latencyVal"></span></label><input id="latency" type="range" min="50" max="2000" step="50" value="150">
+<label for="leak">Connections retained <span class="value" id="leakVal"></span></label><input id="leak" type="range" min="0" max="100" value="0">
+<p class="muted"><small>Retained connections remain occupied until the simulated app restarts. Settings apply immediately.</small></p>
+<div class="actions"><button id="apply">Reset to scenario</button></div>
+<label for="scenarioName">Save your own scenario</label><input id="scenarioName" maxlength="60" placeholder="Scenario name" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:9px">
+<div class="actions"><button id="saveScenario">Save settings</button></div>
+<label for="saved">Saved scenarios</label><select id="saved"><option value="">Choose a saved scenario</option></select>
+<div class="actions"><button id="loadScenario">Load</button><button id="deleteScenario">Delete</button></div>
+<small id="saveStatus" role="status"></small>
+</section>
+<section class="card">
+<h2>Try an action</h2>
+<div class="stack">
+<button id="manual">Place one checkout</button>
+<button id="restart">Restart simulated app</button>
+<button id="stopLeak">Return all new connections</button>
+</div>
+<p class="muted" style="margin-top:12px"><small>Changing connection behavior affects new work. Restarting releases retained connections and briefly interrupts service.</small></p>
+</section>
+</aside>
+<div class="stack">
+<section class="card">
+<div class="row"><h2>Live checkout monitor</h2><span id="status" class="status">Ready</span></div>
+<div class="actions"><button class="primary" id="run">Start</button><button id="reset">Reset run</button><label for="speed" style="margin:0">Speed</label><select id="speed" style="width:auto"><option value="1">1×</option><option value="4">4×</option><option value="10">10×</option></select><span class="muted" id="elapsed">0s</span></div>
+<div class="kpis"><div class="kpi"><strong id="ok">0</strong><small>Successful</small></div><div class="kpi"><strong id="failed">0</strong><small>Failed</small></div><div class="kpi"><strong id="active">0 / 10</strong><small>Connections used</small></div><div class="kpi"><strong id="pending">0</strong><small>Waiting</small></div></div>
+<div class="chart"><div class="row"><b>Recent activity</b><small style="color:#b8c7dc">Last 120 simulated seconds</small></div><canvas id="chart" width="800" height="260" aria-label="Connections, waiting requests and cumulative failures over time"></canvas>
+<div class="legend"><span style="--c:#66a1ff">Used connections</span><span style="--c:#efb34a">Waiting</span><span style="--c:#ff727d">Failures</span></div></div>
+<p class="muted" style="margin-top:10px"><small>Connections use the left scale. Waiting and cumulative failures use the right scale. Requests time out after 2 simulated seconds.</small></p>
+</section>
+<section class="card"><div class="row"><h2>Action timeline</h2><button id="export">Download CSV</button></div>
+<label for="note">Record an observation</label><textarea id="note" placeholder="What changed? What did the graph show?"></textarea><div class="actions"><button id="addNote">Add note</button></div>
+<ol id="events" aria-live="polite"></ol></section>
+</div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const presets={healthy:[20,10,150,0],spike:[120,10,150,0],slow:[20,10,900,0],leak:[20,10,150,5]};
+const fields=['rate','pool','latency','leak'];
+let sim,running=false,points=[],events=[],manualId=0;
+let savedScenarios=[];
+try{savedScenarios=JSON.parse(localStorage.getItem('oncallPracticeScenarios')||'[]');if(!Array.isArray(savedScenarios))savedScenarios=[]}catch{}
+function showSaved(){
+ const list=$('saved');list.replaceChildren(new Option('Choose a saved scenario',''));
+ savedScenarios.forEach((s,i)=>list.append(new Option(s.name,String(i))));
+}
+function storeSaved(){
+ try{localStorage.setItem('oncallPracticeScenarios',JSON.stringify(savedScenarios));$('saveStatus').textContent='Saved in this browser.'}
+ catch{$('saveStatus').textContent='Browser storage unavailable. Settings are kept for this page only.'}
+ showSaved();
+}
+$('saveScenario').onclick=()=>{
+ const name=$('scenarioName').value.trim();if(!name){$('saveStatus').textContent='Enter a scenario name first.';return}
+ savedScenarios.push({name,settings:config()});storeSaved();$('saved').value=String(savedScenarios.length-1);
+};
+$('loadScenario').onclick=()=>{
+ if($('saved').value==='')return;
+ const s=savedScenarios[Number($('saved').value)];if(!s||!s.settings)return;
+ for(const k of fields)if(Number.isFinite(s.settings[k]))$(k).value=s.settings[k];
+ $('preset').value='custom';labels();reset();$('saveStatus').textContent='Loaded '+s.name+'.';
+};
+$('deleteScenario').onclick=()=>{
+ if($('saved').value==='')return;
+ savedScenarios.splice(Number($('saved').value),1);storeSaved();$('saveStatus').textContent='Scenario removed.';
+};
+showSaved();
+function record(text){events.push({time:(sim.ms/1000).toFixed(1),text});renderEvents()}
+function renderEvents(){
+ const list=$('events');list.replaceChildren();
+ for(const e of events.slice(-100).reverse()){const li=document.createElement('li');li.textContent=e.time+'s · '+e.text;list.append(li)}
+}
+function config(){return Object.fromEntries(fields.map(k=>[k,Number($(k).value)]))}
+function labels(){for(const [k,suffix] of [['rate',' /s'],['pool',''],['latency',' ms'],['leak','%']])$(k+'Val').textContent=$(k).value+suffix}
+function freshState(){return {ms:0,ok:0,failed:0,held:0,work:[],queue:[],credit:0,leakCredit:0,downUntil:0}}
+function reset(){
+ running=false;sim=freshState();
+ points=[];events=[];$('run').textContent='Start';record('Run reset');sample();render();
+}
+function used(){return sim.held+sim.work.length}
+function fail(req,reason){sim.failed++;if(req.id)record('Checkout '+req.id+' failed · '+reason)}
+function advance(s,c,report=()=>{}){
+ const dt=100;s.ms+=dt;
+ const failRequest=(q,reason)=>{s.failed++;if(q.id)report('Checkout '+q.id+' failed · '+reason)};
+ const finished=s.work.filter(w=>w.end<=s.ms);s.work=s.work.filter(w=>w.end>s.ms);
+ for(const w of finished){
+  s.ok++;s.leakCredit+=c.leak;
+  if(s.leakCredit>=100){s.held++;s.leakCredit-=100}
+  if(w.id)report('Checkout '+w.id+' succeeded');
+ }
+ const waiting=[];
+ for(const q of s.queue){if(s.ms-q.at>=2000)failRequest(q,'wait timed out');else waiting.push(q)}
+ s.queue=waiting;
+ s.credit+=c.rate*dt/1000;
+ while(s.credit>=1){s.credit--;const q={at:s.ms};if(s.ms<s.downUntil)failRequest(q,'app restarting');else s.queue.push(q)}
+ if(s.ms>=s.downUntil){
+  while(s.queue.length&&s.held+s.work.length<c.pool){const q=s.queue.shift();s.work.push({...q,end:s.ms+c.latency})}
+ }
+}
+function tick(){
+ advance(sim,config(),record);
+ if(sim.ms%1000===0)sample();
+}
+function sample(){points.push({t:sim.ms/1000,active:used(),waiting:sim.queue.length,failed:sim.failed});if(points.length>121)points.shift()}
+function draw(){
+ const canvas=$('chart'),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+ const l=43,r=52,t=16,b=26,pw=w-l-r,ph=h-t-b;
+ const maxLeft=Math.max(10,config().pool,...points.map(p=>p.active));
+ const maxRight=Math.max(10,...points.map(p=>Math.max(p.waiting,p.failed)));
+ const end=Math.max(10,sim.ms/1000),start=Math.max(0,end-120);
+ ctx.clearRect(0,0,w,h);ctx.font='13px system-ui';ctx.lineWidth=1;
+ for(let i=0;i<=4;i++){
+  const y=t+ph*i/4;ctx.strokeStyle='#354762';ctx.beginPath();ctx.moveTo(l,y);ctx.lineTo(w-r,y);ctx.stroke();
+  ctx.fillStyle='#b8c7dc';ctx.textAlign='right';ctx.fillText(Math.round(maxLeft*(4-i)/4),l-7,y+4);
+  ctx.textAlign='left';ctx.fillText(Math.round(maxRight*(4-i)/4),w-r+7,y+4);
+ }
+ ctx.textAlign='left';ctx.fillText(start.toFixed(0)+'s',l,h-5);ctx.textAlign='right';ctx.fillText(end.toFixed(0)+'s',w-r,h-5);
+ for(const [key,color,max] of [['active','#66a1ff',maxLeft],['waiting','#efb34a',maxRight],['failed','#ff727d',maxRight]]){
+  ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.beginPath();
+  points.filter(p=>p.t>=start).forEach((p,i)=>{const x=l+pw*(p.t-start)/(end-start),y=t+ph*(1-p[key]/max);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});ctx.stroke();
+ }
+}
+function render(){
+ $('ok').textContent=sim.ok.toLocaleString();$('failed').textContent=sim.failed.toLocaleString();
+ $('active').textContent=used()+' / '+config().pool;$('pending').textContent=sim.queue.length;
+ $('elapsed').textContent=(sim.ms/1000).toFixed(1)+'s';
+ const bad=sim.ms<sim.downUntil||sim.queue.length>0;
+ $('status').textContent=!running?'Paused':sim.ms<sim.downUntil?'Restarting':bad?'Requests waiting':'Running';
+ $('status').className='status '+(bad?'bad':running?'good':'');draw();
+}
+$('preset').onchange=()=>{const p=presets[$('preset').value];if(p){fields.forEach((k,i)=>$(k).value=p[i]);labels();reset()}};
+fields.forEach(k=>$(k).oninput=()=>{$('preset').value='custom';labels();render()});
+$('apply').onclick=()=>{const p=presets[$('preset').value];if(p)fields.forEach((k,i)=>$(k).value=p[i]);labels();reset()};
+$('run').onclick=()=>{running=!running;$('run').textContent=running?'Pause':'Resume';record(running?'Simulation running':'Simulation paused');render()};
+$('reset').onclick=reset;
+$('manual').onclick=()=>{
+ if(!running){record('Start or resume the simulation before placing a checkout');return}
+ const q={at:sim.ms,id:++manualId};record('Manual checkout '+q.id+' submitted');
+ if(sim.ms<sim.downUntil)fail(q,'app restarting');else sim.queue.push(q);render();
+};
+$('restart').onclick=()=>{
+ for(const w of sim.work)fail(w,'app restarted');for(const q of sim.queue)fail(q,'app restarted');
+ sim.work=[];sim.queue=[];sim.held=0;sim.leakCredit=0;sim.downUntil=sim.ms+2000;
+ record('App restart · connections released');render();
+};
+$('stopLeak').onclick=()=>{$('leak').value=0;$('preset').value='custom';labels();record('New connections returned after use');render()};
+$('addNote').onclick=()=>{const note=$('note').value.trim();if(note){record(note);$('note').value=''}};
+$('export').onclick=()=>{
+ const quote=s=>'"'+String(s).replaceAll('"','""')+'"';
+ const csv=['simulated_seconds,note',...events.map(e=>[e.time,e.text].map(quote).join(','))].join('\r\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='practice-timeline.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+setInterval(()=>{if(running){for(let i=0;i<Number($('speed').value);i++)tick();render()}},100);
+labels();reset();$('status').textContent='Ready';
+
+const actions={
+ inspect:{label:'Observe for longer',why:'Waiting leaves the current resource limits and behavior unchanged.'},
+ restart:{label:'Restart the app',why:'A restart releases occupied connections, with a short interruption. The original behavior resumes afterward.'},
+ pool:{label:'Triple the connection pool',why:'More connections allow more concurrent work, up to the model’s pool limit. Holding connections can still exhaust the larger pool.'},
+ latency:{label:'Reduce database time to 100 ms',why:'Shorter database work frees connections sooner and lets waiting checkouts proceed.'},
+ release:{label:'Return connections after use and restart',why:'Returning connections prevents new leaks. Restarting also releases connections that were already held, with a short interruption.'}
+};
+const cases=[
+ {name:'Traffic surge',config:{rate:120,pool:10,latency:150,leak:0},cause:'Incoming checkouts exceed the rate at which the available connections can finish work. Waiting requests eventually time out.'},
+ {name:'Slow database',config:{rate:20,pool:10,latency:900,leak:0},cause:'Each checkout holds a connection for longer. The same traffic now occupies the pool for longer, so requests queue and time out.'},
+ {name:'Connections retained',config:{rate:20,pool:10,latency:150,leak:10},cause:'Some completed checkouts keep their connections. The number of available connections falls over time until new requests must wait.'}
+];
+let currentCase=-1,challengeRound=0;
+function restartState(s){
+ s.failed+=s.work.length+s.queue.length;s.work=[];s.queue=[];s.held=0;s.leakCredit=0;s.downUntil=s.ms+2000;
+}
+function applyAction(s,c,key){
+ if(key==='restart')restartState(s);
+ if(key==='pool')c.pool=Math.min(50,c.pool*3);
+ if(key==='latency')c.latency=Math.min(c.latency,100);
+ if(key==='release'){c.leak=0;restartState(s)}
+}
+function trial(base,key,duration=60){
+ const s=freshState(),c={...base},samples=[{t:0,ok:0,failed:0,waiting:0,used:0}];
+ while(s.ms<duration*1000){
+  if(s.ms===10000&&key)applyAction(s,c,key);
+  advance(s,c);
+  if([2000,5000,10000,20000,40000,60000].includes(s.ms))
+   samples.push({t:s.ms/1000,ok:s.ok,failed:s.failed,waiting:s.queue.length,used:s.held+s.work.length});
+ }
+ return {samples,final:s};
+}
+function newChallenge(){
+ const choices=cases.map((_,i)=>i).filter(i=>i!==currentCase);
+ currentCase=choices[Math.floor(Math.random()*choices.length)];challengeRound++;
+ const base=cases[currentCase].config,e=trial(base,null,10).samples,last=e[e.length-1];
+ $('round').textContent='Round '+challengeRound;
+ $('evRate').textContent=base.rate;$('evOk').textContent=last.ok;$('evFail').textContent=last.failed;
+ $('evUsed').textContent=last.used+' / '+base.pool;
+ $('evWait').textContent='At 10 seconds, '+last.waiting+' requests are waiting for a connection.';
+ $('evidenceRows').replaceChildren();
+ for(const p of e.slice(1)){
+  const tr=document.createElement('tr');
+  for(const v of [p.t+'s',p.ok,p.failed,p.waiting]){const td=document.createElement('td');td.textContent=v;tr.append(td)}
+  $('evidenceRows').append(tr);
+ }
+ $('diagnosis').value='';$('intervention').value='';$('answerForm').hidden=false;$('resultCard').hidden=true;
+}
+function compareChart(a,b){
+ const svg=$('compareChart'),max=Math.max(1,...a.map(p=>p.failed),...b.map(p=>p.failed));
+ const x=t=>50+t/60*565,y=n=>195-n/max*165;
+ let out='';
+ for(let i=0;i<=4;i++){
+  const yy=30+i*165/4,n=Math.round(max*(4-i)/4);
+  out+='<path d="M50 '+yy+' H615" stroke="#40516b"/><text x="43" y="'+(yy+4)+'" text-anchor="end">'+n+'</text>';
+ }
+ for(const t of [0,10,20,40,60])out+='<text x="'+x(t)+'" y="218" text-anchor="middle">'+t+'s</text>';
+ out+='<path d="M'+x(10)+' 20 V195" stroke="#a7b6ce" stroke-dasharray="4 4"/><text x="'+(x(10)+5)+'" y="17">Action</text>';
+ for(const [points,color] of [[b,'#66a1ff'],[a,'#efb34a']]){
+  const d=points.map((p,i)=>(i?'L':'M')+x(p.t)+' '+y(p.failed)).join(' ');
+  out+='<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="3"/>';
+ }
+ svg.innerHTML=out;
+}
+$('answerForm').onsubmit=e=>{
+ e.preventDefault();
+ const choice=$('intervention').value;if(!actions[choice]||!$('diagnosis').value.trim())return;
+ const scenario=cases[currentCase],results=Object.fromEntries(Object.keys(actions).map(k=>[k,trial(scenario.config,k)]));
+ const best=Object.keys(actions).sort((a,b)=>results[b].final.ok-results[a].final.ok||results[a].final.failed-results[b].final.failed)[0];
+ const a=results[choice],b=results[best];
+ $('resultSummary').textContent='Your action · '+actions[choice].label+': '+a.final.ok+' successful, '+a.final.failed+' failed. Best tested · '+actions[best].label+': '+b.final.ok+' successful, '+b.final.failed+' failed.';
+ $('cause').textContent=scenario.cause;
+ $('whyBest').textContent=actions[best].why;
+ $('whyChoice').textContent=choice===best?'Your action matched the best tested result.':'Your action: '+actions[choice].why;
+ compareChart(a.samples,b.samples);
+ $('answerForm').hidden=true;$('resultCard').hidden=false;$('resultCard').scrollIntoView({behavior:'smooth',block:'start'});
+};
+if(new URLSearchParams(location.search).get('challenge')==='1'){
+ document.body.classList.add('challenge-mode');$('challenge').hidden=false;
+ document.querySelector('.hero h1').textContent='Crash challenge';
+ for(const [key,action] of Object.entries(actions))$('intervention').append(new Option(action.label,key));
+ $('nextChallenge').onclick=()=>{newChallenge();$('challenge').scrollIntoView({behavior:'smooth',block:'start'})};
+ newChallenge();
+}
+</script>
+</body>
+</html>
