@@ -1,4 +1,5 @@
 from pathlib import Path
+from shutil import copyfile
 
 root = Path(__file__).resolve().parents[1]
 source = root / 'app/src/main/resources/static/index.html'
@@ -10,4 +11,5 @@ html = html.replace("el('references').hidden=true;", "if(el('briefReferences'))e
 out = root / 'public'
 out.mkdir(exist_ok=True)
 (out / 'index.html').write_text(html, encoding='utf-8')
+copyfile(source.with_name('practice.html'), out / 'practice.html')
 print('Built public/index.html')
