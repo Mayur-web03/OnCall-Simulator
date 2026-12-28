@@ -18,8 +18,8 @@ Share only the learner-repo directory. The workspace root and facilitator-repo c
 When handing off, package **only** the `learner-repo` folder (for example `Compress-Archive learner-repo\* learner-repo.zip`). Never zip the workspace root or include `facilitator-repo`.
 
 Ready-to-share learner ZIPs (no Git required):
-- Starting state with the real connection leak (best for exploring the crash): https://github.com/Mayur-web03/BreakFix/archive/9ed3ace.zip
-- Latest `main` with everything merged (includes the durable fix): https://github.com/Mayur-web03/BreakFix/archive/refs/heads/main.zip
+- Starting state with the real connection leak (best for exploring the crash): https://github.com/Mayur-web03/OnCall-Simulator/archive/9ed3ace.zip
+- Latest `main` with everything merged (includes the durable fix): https://github.com/Mayur-web03/OnCall-Simulator/archive/refs/heads/main.zip
 
 ## System architecture
 
