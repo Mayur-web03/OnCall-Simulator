@@ -54,6 +54,12 @@ To verify the leak can be reproduced on demand (automatically stops traffic and 
 .\check-lab.ps1 -TriggerIncident -Speed 2
 ```
 
+## Lab tools and evidence
+
+- **What-if lab:** [practice.html](app/src/main/resources/static/practice.html) (also linked from the Workspace stage) lets you change traffic, database latency and connection behavior in a local model without touching the live shop. Add `?challenge=1` for the guided crash challenge.
+- **Incident timeline:** `python log.py "what you did or saw"` appends a local-time note to `incident-log.csv` (ignored by git). Record your time zone so the facilitator can replay the timeline.
+- **Grafana impact panels:** **Failed checkouts**, **App restarts** and **Estimated lost revenue (estimate)** (assumes a $12 average order value). Set the dashboard range from incident start to now for impact totals; Prometheus `increase()` counts are approximate, especially around restarts.
+
 ## Common failure points
 
 | Symptom | Cause / fix |
@@ -64,7 +70,7 @@ To verify the leak can be reproduced on demand (automatically stops traffic and 
 | `k6 image not cached` / pull fails | Check Docker Hub access; `docker pull grafana/k6:0.57.0`. Incident traffic needs this image. |
 | `lab-server.py did not respond` | Run `python lab-server.py` in a visible terminal to see the error; ensure port 8099 is free. |
 | Checkout returns 503 and Hikari shows `10 / 10` active | The connection leak is active. Leaked connections do **not** heal by stopping k6 — fix the Java code + rebuild, or `docker compose restart app` for a temporary reset. |
-| `check-lab.ps1` says `faulted baseline source` FAIL | `DiscountService.java` was edited. Use **♻ Reset to starting code & rebuild** in the lab, or `git restore -- learner-repo/app/src/main/java/local/shop/DiscountService.java`. |
+| `check-lab.ps1` says `faulted baseline source` FAIL | `DiscountService.java` differs from the faulted baseline. If the durable `try (Connection connection = ...)` fix is merged, the leak is gone — to practice the faulted scenario, restore the starting file (`git show 9ed3ace:learner-repo/app/src/main/java/local/shop/DiscountService.java > app/src/main/java/local/shop/DiscountService.java`) and rebuild; otherwise use **♻ Reset to starting code & rebuild** in the lab. |
 | `docker compose down` still leaves k6 containers | k6 runs under profiles. Use `docker compose --profile calm --profile incident down`. |
 | Want to wipe all local orders | `docker compose --profile calm --profile incident down -v` (deletes the `shop-data` volume — only with facilitator approval). |
 
